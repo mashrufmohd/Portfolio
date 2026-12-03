@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useAnimation, useMotionValue, useSpring, AnimationControls } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Github, Linkedin, Twitter, BookOpen, ArrowRight } from 'lucide-react';
+import { Github, Linkedin, Twitter, BookOpen, ArrowRight, ChevronDown } from 'lucide-react';
 
 // Reusable SocialLink component to handle motion value and spring
 interface SocialLinkProps {
@@ -46,6 +46,8 @@ const SocialLink = ({ link, index, controls }: SocialLinkProps) => {
 
 const HomePage = () => {
   const controls = useAnimation();
+  const [isResumeMenuOpen, setIsResumeMenuOpen] = useState(false);
+  const resumeMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     controls.start((i) => ({
@@ -55,11 +57,48 @@ const HomePage = () => {
     }));
   }, [controls]);
 
+  useEffect(() => {
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      if (resumeMenuRef.current && !resumeMenuRef.current.contains(event.target as Node)) {
+        setIsResumeMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsResumeMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   const socialLinks = [
     { icon: <Github size={20} />, url: 'https://github.com/mashrufmohd', label: 'GitHub' },
     { icon: <Linkedin size={20} />, url: 'https://www.linkedin.com/in/mohammad-mashruf', label: 'LinkedIn' },
     { icon: <Twitter size={20} />, url: 'https://x.com/Mashruf1475501', label: 'Twitter' },
     { icon: <BookOpen size={20} />, url: 'https://takeuforward.org/profile/mashruf', label: 'TakeUForward' },
+  ];
+
+  const resumeOptions = [
+    {
+      title: 'Full-Stack / SDE Resume',
+      subtitle: 'React, Node.js, C++, System Design',
+      href: '/Mohd_Mashruf_SDE_Resume.pdf',
+    },
+    {
+      title: 'AI/ML & Data Science Resume',
+      subtitle: 'Python, ML Regression, Data Analysis',
+      href: '/Mohd_Mashruf_Data_Science_Resume.pdf',
+    },
   ];
 
   return (
@@ -121,16 +160,48 @@ const HomePage = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.4, duration: 0.5 }}
-                  className="w-full sm:w-auto"
+                  className="relative w-full sm:w-auto"
+                  ref={resumeMenuRef}
                 >
-                  <a
-                    href="/docs/CV_Mohd_Mashruf.pdf?v=20261012"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline w-full sm:w-auto justify-center"
+                  <button
+                    type="button"
+                    onClick={() => setIsResumeMenuOpen((open) => !open)}
+                    aria-haspopup="menu"
+                    aria-expanded={isResumeMenuOpen}
+                    className="btn btn-outline w-full sm:w-auto justify-center border-[#38BDF8] text-[#38BDF8] hover:bg-[#38BDF8]/10 dark:hover:bg-[#38BDF8]/10 focus:ring-[#38BDF8] no-underline"
                   >
                     My Resume
-                  </a>
+                    <ChevronDown
+                      size={18}
+                      className={`ml-2 transition-transform duration-200 ${isResumeMenuOpen ? 'rotate-180' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {isResumeMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.16 }}
+                      role="menu"
+                      className="absolute z-50 left-0 mt-2 w-[calc(100vw-2rem)] sm:w-72 overflow-hidden rounded-xl border border-[#38BDF8]/60 bg-slate-950 shadow-2xl shadow-slate-950/40"
+                    >
+                      {resumeOptions.map((resume) => (
+                        <a
+                          key={resume.href}
+                          href={resume.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          role="menuitem"
+                          onClick={() => setIsResumeMenuOpen(false)}
+                          className="block border-b border-slate-800 px-4 py-3 text-slate-100 no-underline transition-colors duration-200 last:border-b-0 hover:bg-[#38BDF8]/10 focus:bg-[#38BDF8]/10 focus:outline-none"
+                        >
+                          <span className="block text-sm font-semibold text-[#38BDF8]">{resume.title}</span>
+                          <span className="mt-0.5 block text-xs text-slate-400">{resume.subtitle}</span>
+                        </a>
+                      ))}
+                    </motion.div>
+                  )}
                 </motion.div>
               </div>
 
