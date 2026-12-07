@@ -92,12 +92,12 @@ const HomePage = () => {
     {
       title: 'Full-Stack / SDE Resume',
       subtitle: 'React, Node.js, C++, System Design',
-      href: '/Mohd_Mashruf_SDE_Resume.pdf',
+      href: '/docs/CV_Mohd_Mashruf_SDE.pdf',
     },
     {
       title: 'AI/ML & Data Science Resume',
       subtitle: 'Python, ML Regression, Data Analysis',
-      href: '/Mohd_Mashruf_Data_Science_Resume.pdf',
+      href: '/docs/CV_Mohd_Mashruf_DS.pdf',
     },
   ];
 
