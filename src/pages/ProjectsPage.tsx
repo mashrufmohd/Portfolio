@@ -127,6 +127,18 @@ const ProjectsPage = () => {
       demoUrl: 'https://todo-web-one-blush.vercel.app',
       repoUrl: 'https://github.com/mashrufmohd/Todo-Web',
     },
+
+    {
+    id: 21,
+    title: 'Wildfire FWI Prediction System',
+    description: 'End-to-end wildfire risk prediction web app using Ridge, Lasso, and ElasticNet regression on the Algerian Forest Fires dataset to forecast the Fire Weather Index.',
+    image: 'https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+    tags: ['Python', 'Flask', 'scikit-learn', 'Ridge', 'Lasso', 'ElasticNet', 'StandardScaler'],
+    category: 'ai',
+    demoUrl: 'https://wildfire-fwi-regularized-regression.vercel.app/',
+    repoUrl: 'https://github.com/mashrufmohd/wildfire-fwi-regularized-regression',
+  },
+    
   ];
   
   const filteredProjects = filter === 'all' 
